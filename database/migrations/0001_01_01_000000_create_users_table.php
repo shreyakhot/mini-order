@@ -17,7 +17,6 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->string('password');
             $table->enum('role', ['admin', 'vendor', 'customer'])->default('customer');
-            $table->string('password');
             $table->rememberToken();
             $table->timestamps();
         });

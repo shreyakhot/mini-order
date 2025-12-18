@@ -1,4 +1,5 @@
 <?php
+// use Illuminate\Support\Facades\Storage;
 
 return [
 
@@ -41,7 +42,7 @@ return [
         'public' => [
             'driver' => 'local',
             'root' => storage_path('app/public'),
-            'url' => env('APP_URL').'/storage',
+            'url' => env('APP_URL') . '/storage',
             'visibility' => 'public',
             'throw' => false,
             'report' => false,
@@ -76,5 +77,9 @@ return [
     'links' => [
         public_path('storage') => storage_path('app/public'),
     ],
+
+    // Storage::disk('s3')->putFileAs('products', $file, $filename),
+    // store path in DB
+    // $signed = Storage::disk('s3')->temporaryUrl($path, now()->addMinutes(30)),
 
 ];
